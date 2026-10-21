@@ -2,11 +2,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import dataframe_image as dfi
+from termcolor import colored
 from pathlib import Path
 import json
 from IPython import embed
 
+"""
+This script produces a table with the number of events in the cache for each process and era.
+"""
 
+# change this part depending on the cache hash you want to analyze
 cache_hash = "c0f733215f"
 eras = ["22pre", "22post", "23pre", "23post"]
 cache_dir = Path("/data/dust/user/hergesk/HH_DNN/cache") / cache_hash
@@ -16,6 +21,7 @@ for era in eras:
     with open(cache_dir / (era + "_pid_sizes.json"), "r") as file:
         data[era] = json.load(file)
 df = pd.DataFrame(data)
+print(colored("Data loaded.", "yellow"))
 
 df = df.rename(index={
     '1100': 'tt sl',
@@ -23,11 +29,24 @@ df = df.rename(index={
     '1300': 'tt fh',
     '21101': 'hh'
 })
+
 # now merge all dy entries
 mask = df.index.astype(str).str.startswith('5')
 df.loc['dy'] = df.loc[mask].sum()
 mask = df.index.astype(str).str.startswith('5')
 df = df.loc[~mask]
 
+# add a total column
+df.insert(4, "total", df.sum(axis=1))
+# format the numbers with commas
+df = df.style.format("{:,.0f}")
+# add vertical lines
+df = df.set_table_styles([
+    {"selector": "td, th", "props": [("border-right", "1px solid black")]}
+])
+df.set_caption("DNN training dataset statistics")
+
+
 # plot
-dfi.export(df, "cache_statistics.png", dpi=300)
+dfi.export(df, "cache_statistics.png", dpi=150)
+embed()

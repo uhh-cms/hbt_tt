@@ -40,13 +40,13 @@ process_loader = ProcessLoader()
 
 data_dnn_outputs = [
     # my DNNs oversampling dl
-    process_loader.load_process(path_dnn+"/tt_1_1_100_test.pt", label="baseline", description="(1,1,100)"),
-    process_loader.load_process(path_dnn+"/tt_1p5_1_100_test.pt", label="1p5_1_100", description="(1.5,1,100)"),
-    process_loader.load_process(path_dnn+"/tt_2_1_100_test.pt", label="2_1_100", description="(2,1,100)"),
-    process_loader.load_process(path_dnn+"/tt_1_1p5_100_test.pt", label="1_1p5_100", description="(1,1.5,100)"),
-    process_loader.load_process(path_dnn+"/tt_1_2_100_test.pt", label="1_2_100", description="(1,2,100)"),
-    process_loader.load_process(path_dnn+"/tt_1p5_1p5_100_test.pt", label="1p5_1p5_100", description="(1.5,1.5,100)"),
-    process_loader.load_process(path_dnn+"/tt_2_2_100_test.pt", label="2_2_100", description="(2,2,100)")
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_baseline_fold0_test.pt", label="fullsim-baseline", description="(1,1,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_1p511_fold0_test.pt", label="1p5_1_1", description="(1.5,1,1)"),
+    # process_loader.load_process(path_dnn+"/tt_2_1_1_test.pt", label="2_1_1", description="(2,1,1)"),
+    # process_loader.load_process(path_dnn+"/tt_1_1p5_1_test.pt", label="1_1p5_1", description="(1,1.5,1)"),
+    # process_loader.load_process(path_dnn+"/tt_1_2_1_test.pt", label="1_2_1", description="(1,2,1)"),
+    # process_loader.load_process(path_dnn+"/tt_1p5_1p5_1_test.pt", label="1p5_1p5_1", description="(1.5,1.5,1)"),
+    # process_loader.load_process(path_dnn+"/tt_2_2_1_test.pt", label="2_2_1", description="(2,2,1)")
     # sanity check: Marcel's old DNN
     #process_loader.load_process([path_old_dnn+"/tt_22pre_v14.parquet",
                                 # path_old_dnn+"/hh_22pre_v14.parquet",
@@ -244,7 +244,7 @@ for output in data_dnn_outputs:
     bbox_to_anchor=(0.5, 1.08),
     ncol=len(legend_labels),
     )
-    fig.suptitle(fr"HH output node for signal ($\kappa_\lambda = 1, \kappa_t = 1$) and background; (dl, sl, fh) weighting: {d.description}; test data", ha="center", fontweight="bold", y=1.12)
+    fig.suptitle(fr"HH output node for signal ($\kappa_\lambda = 1, \kappa_t = 1$) and background; era 24; (dl, sl, fh) weighting: {d.description}; test data", ha="center", fontweight="bold", y=1.12)
     plt.savefig(f"images_ref/first_training_{d.label}_ttdy", dpi=300, bbox_inches='tight')
     plt.show()
     plt.close()

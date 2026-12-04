@@ -71,8 +71,10 @@ class ProcessLoader:
             ),
             "event_id": torch.cat([d["event_id"] for d in dicts]),
             "pair_type": torch.cat([d["pair_type"] for d in dicts]),
-            "bjet_mask": torch.cat([d["bjet_mask"] for d in dicts]),
-            "di_bjet": torch.cat([d["di_bjet"] for d in dicts])
+            "mask_exakt_1_bjet": torch.cat([d["mask_exakt_1_bjet"] for d in dicts]),        # base for res1b
+            "mask_at_least_2_bjet": torch.cat([d["mask_at_least_2_bjet"] for d in dicts]),  # base for res2b
+            "mask_di_tau": torch.cat([d["mask_di_tau"] for d in dicts]),                    # needed for res1b/res2b cuts
+            "mask_di_bjet": torch.cat([d["mask_di_bjet"] for d in dicts]),                  # needed for res1b/res2b cuts
         }
 
         # store all categories in a dict:
@@ -192,10 +194,9 @@ class Process:
 
         for key, event in ev.items():
             # keys are masks, event are "hh", "tt_dl" etc
-
             # define masks (bmask2 already includes bmask1)
-            bmask1 = event["bjet_mask"] # res1b
-            bmask2 = event["di_bjet"] # ONLY MASS WINDOW FOR res2b
+            bmask1 = event["mask_exakt_1_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res1b
+            bmask2 = event[ "mask_at_least_2_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res2b
             if btag_index == 1:
                 btag_mask = bmask1
             elif btag_index == 2:

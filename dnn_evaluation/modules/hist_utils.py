@@ -168,21 +168,18 @@ class Process:
             filter_index = 0
             btag_index = 1
         elif cat == "mutau_res2b":
-            print(colored("Warning: res2b category cannot be plotted yet, because the wrong column was passed during training", "red"))
             filter_index = 0
             btag_index = 2
         elif cat == "etau_res1b":
             filter_index = 1
             btag_index = 1
         elif cat == "etau_res2b":
-            print(colored("Warning: res2b category cannot be plotted yet, because the wrong column was passed during training", "red"))
             filter_index = 1
             btag_index = 2
         elif cat == "tautau_res1b":
             filter_index = 2
             btag_index = 1
         elif cat == "tautau_res2b":
-            print(colored("Warning: res2b category cannot be plotted yet, because the wrong column was passed during training", "red"))
             filter_index = 2
             btag_index = 2
         else:
@@ -198,7 +195,7 @@ class Process:
             bmask1 = event["mask_exakt_1_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res1b
             bmask2 = event[ "mask_at_least_2_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res2b
             if btag_index == 1:
-                btag_mask = bmask1
+                btag_mask = bmask1# | bmask2 # TODO change plot setup from 3 -> 6 plots and separate res1b and res2b
             elif btag_index == 2:
                 btag_mask = bmask2
 
@@ -227,13 +224,13 @@ class Process:
             # keys are masks, event are "hh", "tt_dl" etc
 
             # define masks (bmask2 already includes bmask1)
-            bmask1 = event["bjet_mask"] # one or more HHbtagged jets
-            # bmask2 = event["di_bjet"]
-            # btag_mask = bmask1 | bmask2
+            bmask1 = event["mask_exakt_1_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res1b
+            bmask2 = event[ "mask_at_least_2_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res2b
+            btag_mask = bmask1 | bmask2
 
             for field, value in event.items():
-                if field not in ("bjet_mask", "di_bjet"):
-                    event[field] = value[bmask1]
+                if field not in ("mask_exakt_1_bjet", "mask_at_least_2_bjet", "mask_di_tau", "mask_di_bjet"):
+                    event[field] = value[btag_mask]
 
         return Process(
                     events=ev,

@@ -34,13 +34,13 @@ process_loader = ProcessLoader()
 
 data_dnn_outputs = [
     # my DNNs oversampling dl
-    process_loader.load_process(path_dnn+"/tt_1_1_100_test.pt", label="baseline", description="baseline"),
-    process_loader.load_process(path_dnn+"/tt_1p5_1_100_test.pt", label="1p5_1_100", description="(1.5,1,100)"),
-    process_loader.load_process(path_dnn+"/tt_2_1_100_test.pt", label="2_1_100", description="(2,1,100)"),
-    process_loader.load_process(path_dnn+"/tt_1_1p5_100_test.pt", label="1_1p5_100", description="(1,1.5,100)"),
-    process_loader.load_process(path_dnn+"/tt_1_2_100_test.pt", label="1_2_100", description="(1,2,100)"),
-    process_loader.load_process(path_dnn+"/tt_1p5_1p5_100_test.pt", label="1p5_1p5_100", description="(1.5,1.5,100)"),
-    process_loader.load_process(path_dnn+"/tt_2_2_100_test.pt", label="2_2_100", description="(2,2,100)")
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_baseline_fold0_test.pt", label="fullsim-baseline", description="baseline"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_1p511_fold0_test.pt", label="1p5_1_1", description="(1.5,1,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_211_fold0_test.pt", label="2_1_1", description="(2,1,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_11p51_fold0_test.pt", label="1_1p5_1", description="(1,1.5,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_121_fold0_test.pt", label="1_2_1", description="(1,2,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_1p51p51_fold0_test.pt", label="1p5_1p5_1", description="(1.5,1.5,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_221_fold0_test.pt", label="2_2_1", description="(2,2,1)")
 ]
 
 all_sigs_per_bin = {}
@@ -117,12 +117,12 @@ min_y = 0
 max_y = 0
 color_lib = {
     "baseline": "black",
-    "(1.5,1,100)": "red",
-    "(2,1,100)": "blue",
-    "(1,1.5,100)": "green",
-    "(1,2,100)": "orange",
-    "(1.5,1.5,100)": "purple",
-    "(2,2,100)": "brown"
+    "(1.5,1,1)": "red",
+    "(2,1,1)": "blue",
+    "(1,1.5,1)": "green",
+    "(1,2,1)": "orange",
+    "(1.5,1.5,1)": "purple",
+    "(2,2,1)": "brown"
 }
 
 # ---
@@ -197,7 +197,7 @@ ax.set_xticks(x_lin_binedges)  # Set label locations.
 ax.set_xticklabels(np.arange(0,11,1))  # Set text labels.
 
 plt.legend()
-plt.title("Cumulative Asimov significance (tt + dy) for all tested DNN's, res1b + res2b, flat-s binning")
+plt.title("Cumulative Asimov significance (tt + dy) for different re-weightings, res1b + res2b, flat-s binning")
 plt.savefig(f"all_sigs/all_cumulative_sig_ttdy", dpi=300, bbox_inches='tight')
 plt.show()
 plt.clf()

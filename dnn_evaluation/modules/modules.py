@@ -88,9 +88,9 @@ def asimov_significance(s, *b, error_type="poisson_weighted", eps_s=1e-9, eps_b=
     Returns:
         numpy.ndarray: Asimov Significance with background uncertainty
     """
-    eps_s = 1e-9
-    eps_b = 1e-9
-    eps_sig = 1e-9
+    eps_s = 1e-12
+    eps_b = 1e-12
+    eps_sig = 1e-12
     s_count = s.values()
     if np.any(s_count < 0):
         neg_count_value = s_count[s_count < 0][0]
@@ -122,12 +122,24 @@ def asimov_significance(s, *b, error_type="poisson_weighted", eps_s=1e-9, eps_b=
     s_count = s_count + eps_s
     b_count = b_count + eps_b
 
-    sigsquared_per_bin = 2 * ((s_count + b_count) * np.log(1 + s_count / (b_count )) - s_count) # asimov sig fct
-    if np.any(sigsquared_per_bin < 0):
-        approx_sigsquared_per_bin = (s_count** 2 / (b_count + eps_b))  # approximate sig fct for s << b
-        sigsquared_per_bin = np.where(sigsquared_per_bin < 0, approx_sigsquared_per_bin, sigsquared_per_bin)
+    # ---
+    # depending on how high the signal is, the asimov sig is calculated either via the asimov formula
+    # or via the approximation for s << b
+
+    ratio = s_count / b_count
+
+    if np.mean(ratio) > 1e-4:
+        sigsquared_per_bin = 2 * ((s_count + b_count) * np.log(1 + s_count / (b_count )) - s_count) # asimov sig fct
+        if np.any(sigsquared_per_bin < 0):
+            approx_sigsquared_per_bin = (s_count** 2 / (b_count + eps_b))  # approximate sig fct for s << b
+            sigsquared_per_bin = np.where(sigsquared_per_bin < 0, approx_sigsquared_per_bin, sigsquared_per_bin)
+    else:
+        sigsquared_per_bin = (s_count** 2 / (b_count + eps_b))  # approximate sig fct for s << b
     sig_per_bin = np.sqrt(sigsquared_per_bin)+eps_sig
     error_per_bin = np.sqrt((np.log(s_count/b_count + 1)*s_error/sig_per_bin)**2 + (((np.log(s_count/b_count+1)*b_count - s_count)/b_count)*b_error/sig_per_bin)**2)
+
+
+
     return sig_per_bin, error_per_bin
 
 def add_flow_bin(h, underflow: bool = True, overflow: bool = True):

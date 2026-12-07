@@ -42,11 +42,11 @@ data_dnn_outputs = [
     # my DNNs oversampling dl
     process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_baseline_fold0_test.pt", label="fullsim-baseline", description="(1,1,1)"),
     process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_1p511_fold0_test.pt", label="1p5_1_1", description="(1.5,1,1)"),
-    # process_loader.load_process(path_dnn+"/tt_2_1_1_test.pt", label="2_1_1", description="(2,1,1)"),
-    # process_loader.load_process(path_dnn+"/tt_1_1p5_1_test.pt", label="1_1p5_1", description="(1,1.5,1)"),
-    # process_loader.load_process(path_dnn+"/tt_1_2_1_test.pt", label="1_2_1", description="(1,2,1)"),
-    # process_loader.load_process(path_dnn+"/tt_1p5_1p5_1_test.pt", label="1p5_1p5_1", description="(1.5,1.5,1)"),
-    # process_loader.load_process(path_dnn+"/tt_2_2_1_test.pt", label="2_2_1", description="(2,2,1)")
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_211_fold0_test.pt", label="2_1_1", description="(2,1,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_11p51_fold0_test.pt", label="1_1p5_1", description="(1,1.5,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_121_fold0_test.pt", label="1_2_1", description="(1,2,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_1p51p51_fold0_test.pt", label="1p5_1p5_1", description="(1.5,1.5,1)"),
+    process_loader.load_process(path_dnn+"/c2163789dc_era24_fullsim_221_fold0_test.pt", label="2_2_1", description="(2,2,1)")
     # sanity check: Marcel's old DNN
     #process_loader.load_process([path_old_dnn+"/tt_22pre_v14.parquet",
                                 # path_old_dnn+"/hh_22pre_v14.parquet",
@@ -111,11 +111,11 @@ for output in data_dnn_outputs:
     for ax, d, small_title in zip(
             axs.flat,
             split_events,
-            [r"$\mathbf{e\tau, res1b + res2b}$",
+            [r"$\mathbf{e\tau, res1b}$",
             # r"$\mathbf{e\tau, res2b}$",
-            r"$\mathbf{\mu\tau, res1b + res2b}$",
+            r"$\mathbf{\mu\tau, res1b}$",
             # r"$\mathbf{\mu\tau, res2b}$",
-            r"$\mathbf{\tau\tau, res1b + res2b}$"
+            r"$\mathbf{\tau\tau, res1b}$"
             #, r"$\mathbf{\tau\tau, res2b}$"
             ]
     ):
@@ -186,7 +186,7 @@ for output in data_dnn_outputs:
         #                                         [r"$Z_A$: tt+dy", r"$Z_A$: tt dl", r"$Z_A$: tt sl", r"$Z_A$: tt fh"],
         #                                         colors):
         #     yaxis_sig.errorbar(x_lin_bincenters, sig, yerr=error, label=label+f"; total: {round(sig_tot, 2)}", color=color, alpha=1.0, elinewidth=0.5, capsize=2)# , errorevery=2
-        yaxis_sig.errorbar(x_lin_bincenters, sig_all, yerr=error_sig_all, label=fr"$Z_A$ (total: ${round(tot_sig_all, 2)}^{{+{tot_error_all[0][0]:.3f}}}_{{-{tot_error_all[1][0]:.3f}}}$)", color="#BE4242", alpha=1.0, elinewidth=0.5, capsize=2)# , errorevery=2
+        yaxis_sig.errorbar(x_lin_bincenters, sig_all, yerr=error_sig_all, label=fr"$Z_A$ (total: ${round(tot_sig_all, 5)}^{{+{tot_error_all[0][0]:.3f}}}_{{-{tot_error_all[1][0]:.3f}}}$)", color="#BE4242", alpha=1.0, elinewidth=0.5, capsize=2)# , errorevery=2
         yaxis_sig.tick_params(axis='y', labelcolor=label_color)
         lines1, labels1 = ax.get_legend_handles_labels()
         lines2, labels2 = yaxis_sig.get_legend_handles_labels()
@@ -198,7 +198,7 @@ for output in data_dnn_outputs:
         ax.set_yscale("log")
         yaxis_sig.set_yscale("log")
         yaxis_sig.set_ylim(0, 1.1 * max(all_sig_tot))
-        ax.set_ylim(0, 1.1 * 7*10**4)
+        ax.set_ylim(0, 1.1 * 10**3)
         ax.set_ylabel(r"Events", labelpad=4)
         ax.yaxis.set_label_coords(-0.08, 0.94)
 
@@ -224,7 +224,7 @@ for output in data_dnn_outputs:
         # ax_upper.set_xticks(x_lin_bincenters)
         # ax_upper.set_xticklabels(range(1,len(x_lin_binedges)), rotation=0)  # Set text labels.
         # ax_upper.set_xlabel('bin number')
-        ax.set_title(small_title + fr" ($Z_A = {round(all_sig_tot[0], 2)}^{{+{all_err_tot[0][0]:.3f}}}_{{-{all_err_tot[1][0]:.3f}}}$)", fontsize=11, pad=10)
+        ax.set_title(small_title + fr" ($Z_A = {round(all_sig_tot[0], 6)}^{{+{all_err_tot[0][0]:.3f}}}_{{-{all_err_tot[1][0]:.3f}}}$)", fontsize=11, pad=10)
         for h in histograms:
             histograms[h].reset()
         # yaxis_sig.legend(lines1 + lines2, labels1 + labels2, loc='upper right', bbox_to_anchor=(1.38, 1))

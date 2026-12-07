@@ -83,7 +83,7 @@ class SigLoader:
         cbar = plt.colorbar(sm, ax=ax)
         # fig.colorbar(sm, ax=ax, label=r"$\Delta\text{ } Z_A$ to baseline")
 
-        ax.set_title(f"Weighting: {plotting_label}", fontsize=13, pad=32)
+        ax.set_title(f"(dl,sl,fh) = {plotting_label}", fontsize=13, pad=32)
         cbar.ax.set_title(r"$Z_A - Z_{A, Baseline}$", fontsize=10, pad=15, x=1.7)
 
         ax.tick_params(which="both", length=0)

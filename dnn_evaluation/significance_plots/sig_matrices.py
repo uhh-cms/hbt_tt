@@ -2,7 +2,7 @@ import itertools
 from multiprocessing.util import debug
 import torch
 import awkward as ak
-import hist
+# import hist
 from hist import Hist
 import numpy as np
 import matplotlib.pyplot as plt

@@ -63,9 +63,6 @@ class ProcessLoader:
             "scores": torch.cat([d["scores"] for d in dicts]),
             # skip event_weight as they're both in the product_of_weights column now
             # "event_weight": torch.cat([d["event_weight"] for d in dicts]),
-            "normalization_weights": torch.cat(
-                            [d["normalization_weights"] for d in dicts]
-            ),
             "product_of_weights": torch.cat(
                 [d["product_of_weights"] for d in dicts]
             ),
@@ -195,7 +192,7 @@ class Process:
             bmask1 = event["mask_exakt_1_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res1b
             bmask2 = event[ "mask_at_least_2_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res2b
             if btag_index == 1:
-                btag_mask = bmask1# | bmask2 # TODO change plot setup from 3 -> 6 plots and separate res1b and res2b
+                btag_mask = bmask1 | bmask2 # TODO change plot setup from 3 -> 6 plots and separate res1b and res2b
             elif btag_index == 2:
                 btag_mask = bmask2
 
@@ -226,7 +223,7 @@ class Process:
             # define masks (bmask2 already includes bmask1)
             bmask1 = event["mask_exakt_1_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res1b
             bmask2 = event[ "mask_at_least_2_bjet"] & event["mask_di_tau"] & event["mask_di_bjet"] # res2b
-            btag_mask = bmask1 | bmask2
+            btag_mask = bmask1 | bmask2 # TODO change plot setup from 3 -> 6 plots and separate res1b and res2b
 
             for field, value in event.items():
                 if field not in ("mask_exakt_1_bjet", "mask_at_least_2_bjet", "mask_di_tau", "mask_di_bjet"):
@@ -283,7 +280,7 @@ class HistFab:
 
     def fill_hist(self, h, func, events):
         """fill histogram with data from events, using the function func to transform the data (e.g. logit).
-        The histogram is filled with the scores of the events, weighted by the product of weights and normalization weights
+        The histogram is filled with the scores of the events, weighted by the product of weights
         and filtered by the event keys specified in the HistFab instance.
         """
         from modules import logit, identity
@@ -291,7 +288,7 @@ class HistFab:
             for key in self.event_keys:
                 h.fill(
                     func(events.events[key]["scores"].numpy()[:, 0]),
-                    weight=events.events[key]["product_of_weights"].numpy() * events.events[key]["normalization_weights"].numpy()
+                    weight=events.events[key]["product_of_weights"].numpy()
                 )
             if func == logit:
                 print(colored("Warning: logit plots first need to be implemented in HistFab class", "red"))

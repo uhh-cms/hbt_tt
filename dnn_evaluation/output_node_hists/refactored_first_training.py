@@ -198,7 +198,7 @@ for output in data_dnn_outputs:
         ax.set_yscale("log")
         yaxis_sig.set_yscale("log")
         yaxis_sig.set_ylim(0, 1.1 * max(all_sig_tot))
-        ax.set_ylim(0, 1.1 * 10**3)
+        ax.set_ylim(0, 1.1 * 4*10**4)
         ax.set_ylabel(r"Events", labelpad=4)
         ax.yaxis.set_label_coords(-0.08, 0.94)
 
@@ -306,14 +306,14 @@ for output in data_dnn_outputs:
 #         ax1.tick_params(axis='y', labelcolor='black')
 
 #         yaxis_sig = ax1.twinx()
+#         label_color = "#BE4242"
 #         yaxis_sig.set_ylabel(r'asimov significance $Z_A$', color=label_color)
-#         for sig, error, sig_tot, label, color in zip(all_significances,
+#         for sig, error, sig_tot, label in zip(all_significances,
 #                                                 all_errors,
 #                                                 all_sig_tot,
-#                                                 [r"$Z_A$: tt+dy", r"$Z_A$: tt dl", r"$Z_A$: tt sl", r"$Z_A$: tt fh"],
-#                                                 colors):
-#             yaxis_sig.errorbar(x_lin_bincenters, sig, yerr=error, label=label+f"; total: {round(sig_tot, 2)}", color=color, alpha=1.0, elinewidth=0.5, capsize=2)# , errorevery=2
-#         yaxis_sig.tick_params(axis='y', labelcolor=label_color)
+#                                                 [r"$Z_A$: tt+dy", r"$Z_A$: tt dl", r"$Z_A$: tt sl", r"$Z_A$: tt fh"]):
+#             yaxis_sig.errorbar(x_lin_bincenters, sig, yerr=error, label=label+f"; total: {round(sig_tot, 2)}",  alpha=1.0, elinewidth=0.5, capsize=2)# , errorevery=2
+#         yaxis_sig.tick_params(axis='y')
 #         lines1, labels1 = ax1.get_legend_handles_labels()
 #         lines2, labels2 = yaxis_sig.get_legend_handles_labels()
 #         ax1.set_yscale("log")

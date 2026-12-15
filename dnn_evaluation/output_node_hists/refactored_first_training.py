@@ -90,11 +90,9 @@ for output in data_dnn_outputs:
     tot_sig_all = np.sqrt(np.sum(np.square(tot_sig_all_binned)))
     tot_error_all = [[((1/tot_sig_all) * np.sqrt(np.sum(np.square(tot_error_sig_all_binned[0] * tot_sig_all_binned))))],
                     [((1/tot_sig_all) * np.sqrt(np.sum(np.square(tot_error_sig_all_binned[1] * tot_sig_all_binned))))]]
-    # tot_sig_dl, tot_error_sig_dl = asimov_significance(histograms["hh_hist"], histograms["dl_hist"], error_type="poisson_weighted")
-    # tot_sig_sl, tot_error_sig_sl = asimov_significance(histograms["hh_hist"], histograms["sl_hist"], error_type="poisson_weighted")
-    # tot_sig_fh, tot_error_sig_fh = asimov_significance(histograms["hh_hist"], histograms["fh_hist"], error_type="poisson_weighted")
     for h in histograms:
         histograms[h].reset()
+
     ###
     # now split in categories and produce the subplots
     legend_handles = []
@@ -106,16 +104,18 @@ for output in data_dnn_outputs:
         # output.split_into_categories("mutau_res2b"),
         output.split_into_categories("tautau_res1b"),
         # output.split_into_categories("tautau_res2b")
+        # output.split_into_categories("rest")
     ]
-    fig, axs = plt.subplots(1, 3, figsize=(16, 5), layout='constrained')
+    fig, axs = plt.subplots(1, len(split_events), figsize=(16, 5), layout='constrained')
     for ax, d, small_title in zip(
             axs.flat,
             split_events,
-            [r"$\mathbf{e\tau, res1b}$",
+            [r"$\mathbf{e\tau, res1b+res2b}$",
             # r"$\mathbf{e\tau, res2b}$",
-            r"$\mathbf{\mu\tau, res1b}$",
+            r"$\mathbf{\mu\tau, res1b+res2b}$",
             # r"$\mathbf{\mu\tau, res2b}$",
-            r"$\mathbf{\tau\tau, res1b}$"
+            r"$\mathbf{\tau\tau, res1b+res2b}$",
+            # "rest"
             #, r"$\mathbf{\tau\tau, res2b}$"
             ]
     ):
@@ -204,7 +204,8 @@ for output in data_dnn_outputs:
 
         # lower x axis with bin edges
         ax.set_xticks(x_lin_binedges)  # Set label locations.
-        ax.set_xticklabels(np.arange(0,11,1))
+        ax.set_xticklabels(np.arange(0,n_bins+1,1))
+        # ax.set_xticklabels(bin_edges.round(2), rotation=45)  # Set text labels.
         # rounded_xticklabels = [round(i, 2) for i in bin_edges]
         # ax.set_xticklabels(rounded_xticklabels, rotation=45)  # Set text labels.
         # ax.set_xlabel('HH output node')
@@ -224,7 +225,7 @@ for output in data_dnn_outputs:
         # ax_upper.set_xticks(x_lin_bincenters)
         # ax_upper.set_xticklabels(range(1,len(x_lin_binedges)), rotation=0)  # Set text labels.
         # ax_upper.set_xlabel('bin number')
-        ax.set_title(small_title + fr" ($Z_A = {round(all_sig_tot[0], 6)}^{{+{all_err_tot[0][0]:.3f}}}_{{-{all_err_tot[1][0]:.3f}}}$)", fontsize=11, pad=10)
+        ax.set_title(small_title + fr" ($Z_A = {round(all_sig_tot[0], 2)}^{{+{all_err_tot[0][0]:.3f}}}_{{-{all_err_tot[1][0]:.3f}}}$)", fontsize=11, pad=10)
         for h in histograms:
             histograms[h].reset()
         # yaxis_sig.legend(lines1 + lines2, labels1 + labels2, loc='upper right', bbox_to_anchor=(1.38, 1))
@@ -248,7 +249,6 @@ for output in data_dnn_outputs:
     plt.savefig(f"images_ref/first_training_{d.label}_ttdy", dpi=300, bbox_inches='tight')
     plt.show()
     plt.close()
-
 
 ################################################################################################
 ################################################################################################

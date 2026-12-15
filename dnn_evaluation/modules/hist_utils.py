@@ -179,6 +179,9 @@ class Process:
         elif cat == "tautau_res2b":
             filter_index = 2
             btag_index = 2
+        elif cat == "rest":
+            filter_index = 3
+            btag_index = 3
         else:
             print(colored("Warning: category to split doesn't match the possible options. Please use 'etau', 'mutau' or 'tautau'.", "red"))
         ev = {
@@ -197,7 +200,17 @@ class Process:
                 btag_mask = bmask2
 
             pairtype_mask = event["pair_type"] == filter_index
-            mask =  btag_mask & pairtype_mask
+
+            if cat == "rest":
+                # for the rest category, select events that are not in the other categories
+                selected = (
+                    ((event["pair_type"] == 0) & (bmask1 | bmask2))
+                    | ((event["pair_type"] == 1) & (bmask1 | bmask2))
+                    | ((event["pair_type"] == 2) & (bmask1 | bmask2))
+                )
+                mask = ~selected
+            else:
+                mask =  btag_mask & pairtype_mask
 
             for field, value in event.items():
                 if field not in ("bjet_mask", "di_bjet"):

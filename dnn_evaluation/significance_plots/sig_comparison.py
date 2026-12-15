@@ -120,9 +120,18 @@ color_lib = {
     "(1.5,1,1)": "red",
     "(2,1,1)": "blue",
     "(1,1.5,1)": "green",
-    "(1,2,1)": "orange",
+    "(1,2,1)": "#FF00E1",
     "(1.5,1.5,1)": "purple",
     "(2,2,1)": "brown"
+}
+linestyle_lib = {
+    "baseline": "None",
+    "(1.5,1,1)": "--",
+    "(2,1,1)": "-.",
+    "(1,1.5,1)": "--",
+    "(1,2,1)": "-.",
+    "(1.5,1.5,1)": ":",
+    "(2,2,1)": "-."
 }
 
 # ---
@@ -132,14 +141,19 @@ fig.subplots_adjust(right=0.85)
 
 for key in all_sigs_per_bin.keys():
     if key == "baseline":
-        alpha = 1.0
+        alpha = 1
+        marker="x"
+        mark_frequency = 1
     else:
-        alpha = 0.6
+        alpha = 0.8
+        marker=None
+        mark_frequency = 1
+
     # plt.plot(x_lin_bincenters, all_sigs_per_bin[key]["per_bin"], label=key+fr"; total: {round(all_sigs_per_bin[key]['total'], 2)}", color=color_lib[key], alpha=alpha)
     ax.errorbar(x_lin_bincenters, all_sigs_per_bin[key]["per_bin"],
                 yerr=all_sigs_per_bin[key]["err_per_bin"],
                 label=key+fr"; total: ${round(all_sigs_per_bin[key]['total'], 2)}^{{+{all_sigs_per_bin[key]['err_total'][0][0]:.3f}}}_{{-{all_sigs_per_bin[key]['err_total'][1][0]:.3f}}}$",
-                elinewidth=0.5, capsize=2, color=color_lib[key], alpha=alpha)# , errorevery=2
+                elinewidth=0.5, capsize=2, color=color_lib[key], alpha=alpha, linestyle=linestyle_lib[key], marker=marker, markevery=mark_frequency)# , errorevery=2
     min_y = min(min_y, all_sigs_per_bin[key]['ylim'][0])
     max_y = max(max_y, all_sigs_per_bin[key]['ylim'][1])
 
@@ -160,6 +174,8 @@ ax.set_xticklabels(np.arange(0,11,1))  # Set text labels.
 # ax.set_yscale("function", functions=(np.sqrt, lambda x: x**2))
 # ax.set_yscale("logit")
 # ax.set_xscale("log")
+plt.ylim(0, 0.8)
+
 plt.legend()
 plt.title("Asimov significance (tt + dy) for all tested DNN's, res1b + res2b, flat-s binning")
 plt.savefig(f"all_sigs/all_sig_ttdy", dpi=300, bbox_inches='tight')
@@ -173,14 +189,19 @@ fig.subplots_adjust(right=0.85)
 
 for key in all_sigs_per_bin.keys():
     if key == "baseline":
-        alpha = 1.0
+        alpha = 1
+        marker="x"
+        mark_frequency = 1
     else:
-        alpha = 0.6
+        alpha = 0.8
+        marker=None
+        mark_frequency = 1
+
     # plt.plot(x_lin_bincenters, all_sigs_per_bin[key]["sig_c_per_bin"], label=key+fr"; total: {round(all_sigs_per_bin[key]['total'], 2)}", color=color_lib[key], alpha=alpha)
     ax.errorbar(x_lin_bincenters, all_sigs_per_bin[key]["sig_c_per_bin"],
                 yerr=all_sigs_per_bin[key]["err_c_per_bin"],
                 label=key+fr"; total: ${round(all_sigs_per_bin[key]['total'], 2)}^{{+{all_sigs_per_bin[key]['err_total'][0][0]:.3f}}}_{{-{all_sigs_per_bin[key]['err_total'][1][0]:.3f}}}$",
-                elinewidth=0.5, capsize=2, color=color_lib[key], alpha=alpha)# , errorevery=2
+                elinewidth=0.5, capsize=2, color=color_lib[key], alpha=alpha, linestyle=linestyle_lib[key], marker=marker, markevery=mark_frequency)# , errorevery=2
 
 ax.set_xlabel("DNN output node score", labelpad=16)
 ax.text(
@@ -196,8 +217,10 @@ ax.yaxis.set_label_coords(-0.08, 0.94)
 ax.set_xticks(x_lin_binedges)  # Set label locations.
 ax.set_xticklabels(np.arange(0,11,1))  # Set text labels.
 
+plt.ylim(0, 0.8)
+
 plt.legend()
-plt.title("Cumulative Asimov significance (tt + dy) for different re-weightings, res1b + res2b, flat-s binning")
+plt.title("Cumulative Asimov significance (tt + dy) for different weighting of W decay mode; res1b + res2b; flat-s binning")
 plt.savefig(f"all_sigs/all_cumulative_sig_ttdy", dpi=300, bbox_inches='tight')
 plt.show()
 plt.clf()
